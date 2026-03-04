@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        "pacific": ["Pacifico", 'cursive']
+        "Fjalla One": ["Fjalla One", 'sans-serif']
       }
     },
   },
