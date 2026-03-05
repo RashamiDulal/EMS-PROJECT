@@ -10,18 +10,17 @@ import EmployeeDashboard from './pages/EmployeeDashboard'
 import AddEmployee from './pages/AddEmployee'
 import ViewEmployee from './pages/ViewEmployee'
 import EditEmployee from './pages/EditEmployee'
+import EmployeeSalary from './pages/EmployeeSalary'
+import Leaves from './pages/Leaves'
+import Departments from './pages/Departments'
 
 function App() {
   return (
     <Routes>
-      {/* Redirect root to dashboard */}
       <Route path="/" element={<Navigate to="/admin-dashboard" />} />
-
-      {/* Public Pages */}
       <Route path="/login" element={<Login />} />
       <Route path="/unauthorized" element={<Unauthorized />} />
 
-      {/* Protected Admin Layout */}
       <Route
         path="/admin-dashboard"
         element={
@@ -32,18 +31,16 @@ function App() {
           </PrivateRoutes>
         }
       >
-        {/* Default landing page */}
         <Route index element={<AdminSummary />} />
-
-        {/* Employee routes — nested so they get sidebar + navbar */}
         <Route path="employees" element={<EmployeeDashboard />} />
         <Route path="employees/add" element={<AddEmployee />} />
         <Route path="employees/view/:id" element={<ViewEmployee />} />
         <Route path="employees/edit/:id" element={<EditEmployee />} />
-
-        {/* Future routes */}
-        {/* <Route path="departments" element={<DepartmentList />} /> */}
-        {/* <Route path="leaves" element={<LeaveList />} /> */}
+        <Route path="salary/:id" element={<EmployeeSalary />} />
+        <Route path="leaves" element={<Leaves />} />
+        <Route path="departments" element={<Departments />} />
+        <Route path="leaves" element={<Leaves />} />
+        <Route path="leaves/:employeeId" element={<Leaves />} />
       </Route>
     </Routes>
   )

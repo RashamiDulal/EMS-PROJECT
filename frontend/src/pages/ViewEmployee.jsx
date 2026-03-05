@@ -50,7 +50,7 @@ const ViewEmployee = () => {
       </div>
 
       {/* Details */}
-      <div className="space-y-4">
+      <div className="space-y-1">
         <div className="flex justify-between items-center py-3 border-b">
           <span className="text-gray-500 text-sm font-medium">Employee ID</span>
           <span className="text-gray-800 text-sm font-mono">{employee._id}</span>
@@ -74,6 +74,24 @@ const ViewEmployee = () => {
             })}
           </span>
         </div>
+
+        {/* Salary Row — clicks to salary page */}
+        <div
+          className="flex justify-between items-center py-3 border-b cursor-pointer hover:bg-indigo-50 rounded-lg px-2 transition-colors"
+          onClick={() => navigate(`/admin-dashboard/salary/${employee._id}`)}
+        >
+          <span className="text-gray-500 text-sm font-medium">Salary</span>
+          <span className="text-indigo-600 text-sm font-semibold">View Salary →</span>
+        </div>
+
+        {/* Leave Row */}
+        <div
+          className="flex justify-between items-center py-3 border-b cursor-pointer hover:bg-indigo-50 rounded-lg px-2 transition-colors"
+          onClick={() => navigate(`/admin-dashboard/leaves/${employee._id}`)}
+        >
+       <span className="text-gray-500 text-sm font-medium">Leave</span>
+       <span className="text-indigo-600 text-sm font-semibold">View Leaves →</span>
+      </div>
       </div>
 
       {/* Actions */}
@@ -91,7 +109,6 @@ const ViewEmployee = () => {
           Back
         </button>
       </div>
-
     </div>
   )
 }
