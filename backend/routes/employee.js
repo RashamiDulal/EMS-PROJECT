@@ -21,6 +21,18 @@ const upload = multer({
   }
 })
 
+
+// GET /api/employees/user/:userId — get employee linked to a user account
+router.get('/user/:userId', verifyToken, async (req, res) => {
+  try {
+    const employee = await Employee.findOne({ userId: req.params.userId })
+    if (!employee) return res.status(404).json({ success: false, error: 'Employee not found' })
+    res.json({ success: true, employee })
+  } catch (err) {
+    res.status(500).json({ success: false, error: 'Server error' })
+  }
+})
+
 // GET /api/employees — get all employees
 router.get('/', verifyToken, verifyAdmin, async (req, res) => {
   try {

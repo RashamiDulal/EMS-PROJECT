@@ -13,6 +13,13 @@ import EditEmployee from './pages/EditEmployee'
 import EmployeeSalary from './pages/EmployeeSalary'
 import Leaves from './pages/Leaves'
 import Departments from './pages/Departments'
+import Projects from './pages/Projects'
+import EmployeeDashboardLayout from './pages/EmployeeDashboardLayout'
+import EmployeeHome from './pages/employee/EmployeeHome'
+import EmployeeProfile from './pages/employee/EmployeeProfile'
+import EmployeeLeaves from './pages/employee/EmployeeLeaves'
+import EmployeeSalaryView from './pages/employee/EmployeeSalaryView'
+import EmployeeProjects from './pages/employee/EmployeeProjects'
 
 function App() {
   return (
@@ -21,6 +28,7 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/unauthorized" element={<Unauthorized />} />
 
+      {/* Admin Routes */}
       <Route
         path="/admin-dashboard"
         element={
@@ -38,9 +46,27 @@ function App() {
         <Route path="employees/edit/:id" element={<EditEmployee />} />
         <Route path="salary/:id" element={<EmployeeSalary />} />
         <Route path="leaves" element={<Leaves />} />
-        <Route path="departments" element={<Departments />} />
-        <Route path="leaves" element={<Leaves />} />
         <Route path="leaves/:employeeId" element={<Leaves />} />
+        <Route path="departments" element={<Departments />} />
+        <Route path="projects" element={<Projects />} />
+      </Route>
+
+      {/* Employee Routes */}
+      <Route
+        path="/employee-dashboard"
+        element={
+          <PrivateRoutes>
+            <RoleBaseRoutes requiredRole={["employee"]}>
+              <EmployeeDashboardLayout />
+            </RoleBaseRoutes>
+          </PrivateRoutes>
+        }
+      >
+        <Route index element={<EmployeeHome />} />
+        <Route path="profile" element={<EmployeeProfile />} />
+        <Route path="leaves" element={<EmployeeLeaves />} />
+        <Route path="salary" element={<EmployeeSalaryView />} />
+        <Route path="projects" element={<EmployeeProjects />} />
       </Route>
     </Routes>
   )

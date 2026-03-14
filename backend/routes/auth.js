@@ -28,6 +28,35 @@ router.post('/login', async (req, res) => {
   }
 })
 
+// POST /api/auth/register
+router.post('/register', async (req, res) => {
+  try {
+    const { name, email, password, role } = req.body
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ success: false, error: 'All fields are required' })
+    }
+
+    const existing = await User.findOne({ email })
+    if (existing) {
+      return res.status(400).json({ success: false, error: 'Email already registered' })
+    }
+
+    const user = new User({ name, email, password, role: role || 'employee' })
+    await user.save()
+
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' })
+
+    res.status(201).json({
+      success: true,
+      token,
+      user: { id: user._id, name: user.name, role: user.role }
+    })
+  } catch (err) {
+    res.status(500).json({ success: false, error: 'Server error' })
+  }
+})
+
 // GET /api/auth/verify
 router.get('/verify', verifyToken, (req, res) => {
   res.json({ success: true, user: req.user })

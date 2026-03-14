@@ -9,7 +9,7 @@ import employeeRoutes from './routes/employee.js'
 import salaryRoutes from './routes/salary.js'
 import leaveRoutes from './routes/leave.js'
 import departmentRoutes from './routes/department.js'
-
+import projectRoutes from './routes/Project.js'
 dotenv.config()
 connectDB()
 
@@ -26,6 +26,7 @@ app.use('/api/employees', employeeRoutes)
 app.use('/api/salary', salaryRoutes)
 app.use('/api/leaves', leaveRoutes)
 app.use('/api/departments', departmentRoutes)
+app.use('/api/projects', projectRoutes)
 
 const PORT = process.env.PORT || 5000
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`))
